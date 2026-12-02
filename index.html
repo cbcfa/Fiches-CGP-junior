@@ -4083,7 +4083,7 @@ function decorate(){
  const top=document.querySelector('header.top');
  if(top&&!top.querySelector('.stats')&&typeof F!=='undefined'){const s=document.createElement('div');s.className='stats';
   const nq=(typeof QP!=='undefined'?QP.length:0)+(typeof QZ!=='undefined'?QZ.length:0),nw=typeof W!=='undefined'?Object.keys(W).length:0;
-  s.innerHTML=`<span><b>${F.length}</b> fiches</span><span><b>${NOT.length}</b> notions indexées</span><span><b>${nw}</b> simulateurs</span>`;
+  s.innerHTML=`<span data-st="f" role="button" tabindex="0" title="Voir la liste des fiches"><b>${F.length}</b> fiches</span><span data-st="i" role="button" tabindex="0" title="Ouvrir l’index des notions"><b>${NOT.length}</b> notions indexées</span><span data-st="s" role="button" tabindex="0" title="Voir tous les simulateurs"><b>${nw}</b> simulateurs</span>`;
   const tl=top.querySelector('.tools');top.insertBefore(s,tl)}
  // parcours
  const sh=document.querySelector('.stbox h2');if(sh&&!sh.dataset.ic){sh.dataset.ic=1;sh.prepend(chip('flag'))}
@@ -7482,6 +7482,39 @@ body:has(#hlbar) #chatfab{display:none}
  });
  window.chatAsk=say;window.__dbg={scoreFiche,F,resolve,bfix,N,has,passage,prep,SW};window.chatAnswer=answer;
  welcome();
+})();
+
+/* ---------- v9.55 : puces cliquables, page « Simulateurs », date de mise à jour ---------- */
+(function(){
+const MAJ='2 décembre 2026',VER='v9.55',NB=' ';
+const st=document.createElement('style');
+st.textContent='.stats span[data-st]{cursor:pointer;transition:background .15s,transform .15s}.stats span[data-st]:hover,.stats span[data-st]:focus-visible{background:rgba(255,255,255,.26);outline:none;transform:translateY(-1px)}.stats span[data-st]::after{content:" ›";opacity:.7}.maj{margin:28px 0 12px;text-align:center;font-size:11.5px;color:var(--mut,#7a8798);opacity:.75}.simu-l{display:grid;gap:8px;margin-top:10px}.simu-l a{display:block;padding:10px 12px;border:1px solid var(--line,#d9e0ea);border-radius:10px;text-decoration:none;color:inherit;background:var(--surface,#fff)}.simu-l a:hover{border-color:var(--c2,#4c3fd1)}.simu-l b{display:block;font-size:14px}.simu-l small{color:var(--mut,#566880)}';
+document.head.appendChild(st);
+function act(k){
+  if(k==='i'){go('index');return}
+  if(k==='s'){go('simus');return}
+  const sc=()=>{const e=document.querySelector('section.sec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})};
+  if(curId()===''){sc()}else{go('');setTimeout(sc,150)}
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.stats [data-st]');if(t){e.preventDefault();act(t.dataset.st)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('.stats [data-st]');if(t){e.preventDefault();act(t.dataset.st)}});
+// date discrète en bas de l'accueil
+const _home=home;
+home=function(q){_home(q);try{const a=document.getElementById('app');if(a&&!a.querySelector('.maj')){const d=document.createElement('p');d.className='maj noprint';d.textContent='Dernière mise à jour'+NB+': '+MAJ+' · '+VER;a.appendChild(d)}}catch(x){}};
+// page Simulateurs
+function simusView(){
+  const where={};F.forEach(f=>f.blocks.forEach(b=>{if(b.t==='w'&&W[b.name])(where[b.name]=where[b.name]||[]).push(f)}));
+  const names=Object.keys(W).filter(k=>where[k]);
+  const items=names.map(k=>{const f=where[k][0];return `<a href="#/${f.id}" data-w="${k}"><b>🧪 ${W[k].title.replace(/^Simulateur\s*:\s*/i,'')}</b><small>Dans la fiche${NB}: ${f.ic} ${f.title}</small></a>`}).join('');
+  const app=document.getElementById('app');
+  app.innerHTML=`<article class="fiche" style="--acc:var(--c2)"><div class="bar"><button class="back" id="bk">‹ Toutes les fiches</button></div><h1>Simulateurs</h1><p class="sub">${names.length} simulateurs, chacun placé dans la fiche qui l’explique. Clique pour ouvrir la fiche, directement au bon endroit.</p><div class="simu-l">${items}</div></article>`;
+  document.getElementById('bk').onclick=()=>go('');
+  app.querySelectorAll('.simu-l a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(2),k=a.dataset.w;go(id);setTimeout(()=>{const w=document.querySelector('.wd[data-w="'+k+'"]');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},250)}));
+  window.scrollTo(0,0);document.title='Simulateurs – Fiches CGP';
+}
+const _r0=render0;
+render0=function(){let id='';try{id=(location.hash||'').replace(/^#\/?/,'')}catch(e){}if(window.__id!==undefined)id=window.__id;if(id==='simus'){simusView();return}_r0()};
+window.simusView=simusView;
 })();
 
 render();
