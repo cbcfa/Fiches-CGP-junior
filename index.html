@@ -890,8 +890,6 @@ const F=[
  {t:'ana',title:'Un gâteau à deux étages',text:`<b>Étage du bas</b> : une obligation sécurisée qui rend le capital à l’échéance (la base). <b>Étage du haut</b> : une option sur un indice comme l’Euro Stoxx 50, qui peut rapporter un bonus. La banque assemble les deux et écrit à l’avance, dans un contrat, <b>ce que le client touchera selon ce que fait l’indice</b>. Tout l’enjeu est de comprendre cette phrase : selon les produits, l’indice sert tantôt de <b>test</b>, tantôt de <b>base de calcul</b>.`},
  {t:'h',text:'1. Comment la banque fabrique le produit'},
  {t:'ex',title:'Pour 100 € investis pendant 6 ans',text:`Avec un taux de 3,8 % sur 6 ans, une obligation zéro coupon qui vaudra 100 € dans 6 ans coûte aujourd’hui 100 ÷ 1,038⁶ ≈ <b>80 €</b>. Il reste environ <b>20 €</b> : la banque s’en sert pour acheter l’option sur l’indice et pour couvrir ses frais. Plus les taux sont élevés, moins le zéro coupon coûte cher et plus il reste de budget pour l’option : c’est pourquoi les produits à capital garanti sont revenus quand les taux ont monté.`},
- {t:'ana',title:'EMTN : l’emballage, pas le contenu',text:`Un produit structuré est la <b>formule</b> (qui gagne quoi, selon l’indice). L’<b>EMTN</b> est l’<b>emballage juridique</b> qui la transporte : un titre de créance émis par la banque, qui s’engage à payer cette formule. Quand on te parle d’« EMTN », on parle donc très souvent d’un produit structuré.`},
- {t:'list',items:[`<b>Conséquence 1</b> : en achetant, tu prêtes à la banque. Si elle fait défaut, tu peux perdre tout ou partie du capital, <b>même si l’indice a monté</b> (risque émetteur).`,`<b>Conséquence 2</b> : en assurance-vie, un EMTN peut servir d’unité de compte, car il est qualifié d’obligation (Cass., 2017).`,`<b>Pour le client</b> : demander le nom de l’émetteur, sa notation et la durée avant de parler de gain.`].map(t=>t)},
  {t:'h',text:'2. À quoi sert l’indice ? Test ou base de calcul'},
  {t:'p',text:`C’est la question que tout le monde se pose : « si l’indice fait +2 % ou +20 %, est-ce que je gagne plus ? ». La réponse dépend de la <b>famille</b> du produit.`},
  {t:'table',head:['Famille','Rôle de l’indice','Ce que reçoit le client','Le gain suit-il l’indice ?'],rows:[[`<b>Capital garanti à participation</b>`,`<b>Base de calcul</b>`,`100 % du capital à l’échéance + une part (le taux de participation, par exemple 70 %) de la hausse de l’indice`,`<b>Oui</b>, au taux de participation : +40 % d’indice donne +28 %`],[`<b>Autocall Athéna</b>`,`<b>Test</b> oui / non à chaque date annuelle`,`Si le test est réussi : capital + coupon cumulé fixé au contrat (par exemple 8 % × années écoulées)`,`<b>Non</b> : +2 % ou +30 %, même paiement`],[`<b>Phoenix</b>`,`<b>Deux tests</b> : un pour le coupon, un pour le rappel`,`Des coupons fixes, versés si l’indice est au-dessus de la barrière de coupon, puis le capital au rappel ou à l’échéance`,`<b>Non</b> : les montants sont fixes`],[`<b>Reverse convertible</b>`,`<b>Test</b> à l’échéance`,`Un coupon fixe élevé, puis le capital si l’indice est au-dessus du seuil, sinon la valeur (ou les titres) du sous-jacent`,`<b>Non</b> au-dessus du seuil, <b>oui</b> en dessous (perte)`]]},
@@ -3103,8 +3101,10 @@ const EXR={
 };
 
 (function(){
+  /* v9.58 : les exemples structurés sont repérés par fiche + titre (et non plus par numéro de bloc), pour qu’un ajout ne les décale plus */
+  const EXT={"aa-ips#10": "Un besoin de rendement modéré", "aa-construction#3": "60 % d’actions, 40 % d’obligations", "aa-risque#6": "Les chiffres de risque d’un portefeuille 50/30/12/8", "aa-horizon#5": "Mêmes rendements, ordre inversé", "aa-implementation#4": "Obligations à 3,5 % pendant 10 ans : l’enveloppe ne gagne pas toujours", "cours-2b#10": "Trois scénarios d’un autocall à 8 %, barrière 60 %", "actions#3": "Exemple chiffré", "obligations#5": "Pourquoi ça bascule, en chiffres", "obligations#18": "100 000 € d’obligations, duration 5, les taux montent de 1 point", "monetaire#1": "L’effet cliquet en chiffres", "monetaire#4": "Épargne de précaution", "immo#2": "Direct : rendement brut ou net ?", "immo#3": "SCPI : les frais d’entrée", "structures#2": "Pour 100 € investis pendant 6 ans", "structures#8": "L’effet falaise : 1 point d’indice, 48 000 € d’écart", "structures#12": "Énoncé : fiche d’identité du produit", "structures#15": "Énoncé : ce qui change par rapport à l’Athéna", "structures#19": "Énoncé et scénarios", "fonds#2": "La valeur liquidative (VL), le prix d’une part", "fonds#9": "Pourquoi 0,8 point d’écart change tout", "opcvm#11": "Un même gain de 4 000 €, trois enveloppes", "scpi#7": "100 000 € en SCPI à 5 % de distribution : ce qu’il reste après impôt", "forets#7": "Un couple investit 12 500 € dans un GFI", "cat#4": "100 000 € à 3 % pendant 2 ans, intérêts versés à l’échéance", "ir#3": "Exemple : célibataire à 60 000 € imposables", "pfu#3": "Dividendes de 10 000 € : PFU ou barème ?", "pfu#8": "Compensation de moins-values", "av#4": "Formule et exemple", "av#8": "10 000 € de gains : assurance-vie ou compte-titres ?", "pea#3": "PEA contre CTO en chiffres", "pea#4": "Retrait partiel après 5 ans : les prélèvements sociaux au prorata", "cto#4": "Pourquoi le CTO est parfois pratique en fiscalité", "per#6": "Exemple chiffré (montants fictifs, formule ci-dessus)", "per#9": "Même client, versement déductible de 8 500 €", "per#11": "Exemple : versement de 10 000 € à TMI 41 %", "fimmo#3": "Micro-foncier ou réel ? (TMI 30 %)", "transmission#13": "Un parent de 65 ans donne la nue-propriété d’un bien de 500 000 €", "holding#4": "Dividende de 100 000 € : en direct ou via holding ?", "declarer#13": "Un rachat après 8 ans, de la déclaration au calcul (montants fictifs)", "declarer#17": "Patrimoine net taxable de 1 350 000 € (montants fictifs)", "sci#2": "20 000 € de résultat : IR contre IS", "financement#2": "Où vont 1 000 € de dividendes ?", "compar#3": "50 000 € pendant 10 ans, rendement brut de 6 %, retrait total", "compar#7": "100 000 € en SCPI à 4,5 %, TMI 30 %, 10 ans, revenus réinvestis", "avlux#7": "600 000 € à placer : ce qui change vraiment", "capi#2": "400 000 € transmis à deux enfants au décès", "reemploi#7": "Julien vend sa société 3 M€ : un plan de réemploi", "madelin#4": "Un indépendant à 80 000 € de bénéfice", "fcpi#6": "Un couple investit 24 000 € dans un FIP Corse", "sofica#4": "18 000 € à 48 % : combien reste-t-il vraiment ?", "girardin#5": "Un contribuable à fort impôt, opération de plein droit", "don-sarkozy#3": "Un couple, un enfant", "alloc#8": "Le rééquilibrage", "profil#3": "Tolérance contre capacité", "macro#3": "Livret A et inflation", "vix#5": "Exemple chiffré au 16 octobre 2026", "regl#12": "Un client arrive avec 300 000 € en espèces", "acteurs#14": "Trois cas chiffrés (plafonds ci-dessus, montants fictifs)", "acteurs#22": "Ce que le client paie vraiment par an (taux fictifs)", "acteurs#29": "Calculer la garantie financière d’un courtier (montants fictifs)", "methode#2": "Exemple : « Qu’est-ce que la duration ? »", "formes#16": "Exemple : un chirurgien veut investir dans l’immobilier avec son conjoint", "credit#3": "Le calcul du taux d’effort", "regimes#2": "Un bien propre et un bien commun", "retraite#2": "Le calcul de la pension de base", "salariale#4": "Un coup de pouce qui double la mise", "emprunt-modes#3": "Énoncé et résultats : 300 000 € à 3,4 % sur 20 ans", "emprunt-modes#8": "Énoncé : un investisseur à TMI 41 %", "emprunt-modes#11": "Énoncé : vente d’un bien de 350 000 €", "emprunt-modes#14": "Énoncé : un portefeuille de 1 000 000 €", "av-beton#13": "Exemple A : retrait sur un contrat de moins de 8 ans (montants fictifs)", "av-beton#14": "Exemple B : retrait sur un contrat de 8 ans ou plus (montants fictifs, célibataire)", "av-beton#15": "Exemple C : décès, primes versées avant 70 ans, deux enfants (montants fictifs)", "av-beton#16": "Exemple D : décès, primes versées après 70 ans (montants fictifs)", "av-beton#21": "Exemple E : plus de 150 000 € de primes, couple (montants fictifs)"};const byT={};Object.keys(EXT).forEach(q=>{byT[q.split('#')[0]+'|'+EXT[q]]=q});
   F.forEach(f=>f.blocks.forEach((b,k)=>{
-    if(b.t!=='ex')return;const r=EXR[f.id+'#'+k];if(!r)return;
+    if(b.t!=='ex')return;const key=byT[f.id+'|'+b.title],r=key?EXR[key]:null;if(!r)return;
     const tabs=(b.text.match(/<div class="tw">[\s\S]*?<\/div>/g)||[]).slice();
     b.rows=r.map(x=>x==='@T'?{h:tabs.shift()||''}:{l:x[0],v:x[1]});
   }));
@@ -7486,7 +7486,7 @@ body:has(#hlbar) #chatfab{display:none}
 
 /* ---------- v9.55 : puces cliquables, page « Simulateurs », date de mise à jour ---------- */
 (function(){
-const MAJ='2 décembre 2026',VER='v9.55',NB=' ';
+const MAJ='3 décembre 2026',VER='v9.60',NB=' ';
 const st=document.createElement('style');
 st.textContent='.stats span[data-st]{cursor:pointer;transition:background .15s,transform .15s}.stats span[data-st]:hover,.stats span[data-st]:focus-visible{background:rgba(255,255,255,.26);outline:none;transform:translateY(-1px)}.stats span[data-st]::after{content:" ›";opacity:.7}.maj{margin:28px 0 12px;text-align:center;font-size:11.5px;color:var(--mut,#7a8798);opacity:.75}.simu-l{display:grid;gap:8px;margin-top:10px}.simu-l a{display:block;padding:10px 12px;border:1px solid var(--line,#d9e0ea);border-radius:10px;text-decoration:none;color:inherit;background:var(--surface,#fff)}.simu-l a:hover{border-color:var(--c2,#4c3fd1)}.simu-l b{display:block;font-size:14px}.simu-l small{color:var(--mut,#566880)}';
 document.head.appendChild(st);
@@ -7515,6 +7515,199 @@ function simusView(){
 const _r0=render0;
 render0=function(){let id='';try{id=(location.hash||'').replace(/^#\/?/,'')}catch(e){}if(window.__id!==undefined)id=window.__id;if(id==='simus'){simusView();return}_r0()};
 window.simusView=simusView;
+})();
+
+/* ---------- v9.56 : blocs ajoutés après tous les correctifs (certains exemples sont repérés par numéro de bloc) ---------- */
+(function(){
+const add=(id,tag,re,blocks)=>{const f=F.find(x=>x.id===id);if(!f||f.blocks.some(b=>b.__v956===tag))return;
+  const k=f.blocks.findIndex(b=>b.t==='h'&&re.test(b.text||''));if(k<0)return;
+  blocks.forEach(b=>b.__v956=tag);f.blocks.splice(k,0,...blocks)};
+add('per','verser',/^Le plafond de déduction/,[
+ {t:'h',text:'Au moment de verser : trois choix fiscaux'},
+ {t:'p',text:`Sur l’écran de versement, l’assureur ou la banque demande : <b>« Quelle fiscalité souhaitez-vous appliquer au versement ? »</b> Trois réponses possibles. Le choix dépend surtout du <b>statut</b> du client.`},
+ {t:'table',head:['Choix à l’écran','Pour qui','Où se déduit le versement'],rows:[[`<b>Déductible (art. 163 quatervicies du CGI)</b>`,`Salariés et autres contribuables qui ne sont pas indépendants`,`Du <b>revenu net global</b>, dans la limite de 10 % des revenus professionnels de l’année précédente (8 PASS au plus) ou de 10 % du PASS`],[`<b>Déductible (art. 154 bis ou 154 bis-0 A du CGI)</b>`,`Travailleurs non salariés (BIC, BNC) : artisans, commerçants, professions libérales`,`Du <b>bénéfice professionnel</b>, sur la base du bénéfice de l’année précédente, avec une majoration : 15 % de la part du bénéfice comprise entre 1 et 8 PASS ne sont pas comptés dans ce qui est déjà versé (exemple ci-dessous)`],[`<b>Non déductible</b>`,`Quand la déduction rapporte peu : TMI de 0 % ou 11 %, plafond déjà consommé, ou PER voulu surtout pour la sortie`,`Nulle part : le capital reviendra non imposé à la sortie, seuls les gains sont taxés`]]},
+ {t:'p',text:`<b>À retenir :</b> le plafond est <b>unique et individuel</b>. Tous les versements déductibles du revenu net global se partagent la même limite, que le client coche 163 quatervicies ou 154 bis. Les exploitants agricoles relèvent de l’art. 156 II 13° du CGI.`},
+ {t:'ex',title:'Indépendant : l’effet de la majoration de 15 % (exemple du BOFiP, PASS fictif de 40 000 €)',text:`Bénéfice imposable de l’année précédente : 50 000 €. Versement déjà déduit : 4 500 €.<br>Plafond brut : 10 % × 50 000 = <b>5 000 €</b>.<br>Majoration : (50 000 − 40 000) × 15 % = <b>1 500 €</b>, non comptés dans les versements déjà faits.<br>Versements retenus : 4 500 − 1 500 = 3 000 €.<br>Plafond disponible : 5 000 − 3 000 = <b>2 000 €</b>, contre 500 € sans la majoration.`},
+ {t:'list',items:[`<b>Julie, cadre salariée</b> : elle coche « déductible 163 quatervicies »`,`<b>Marc, kinésithérapeute libéral</b> (BNC) : il coche « déductible 154 bis-0 A », car il déduit de son bénéfice`,`<b>Odile, retraitée à TMI 0 %</b> : elle coche « non déductible », la déduction ne lui ferait économiser aucun impôt`]},
+ {t:'p',text:`<small>Sources : BOFiP BOI-IR-BASE-20-50-20 (§ 10, 50, 150, 330 à 350 et 410, version du 10 août 2026) ; BOFiP, tableau de synthèse du régime fiscal du PER (août 2026) ; CoMoFi, art. L. 224-20. À confirmer au moment du versement avec les conditions du contrat.</small>`}
+]);
+add('structures','emtn',/^2\. À quoi sert l’indice/,[
+ {t:'ana',title:'EMTN : l’emballage, pas le contenu',text:`Un produit structuré est la <b>formule</b> (qui gagne quoi, selon l’indice). L’<b>EMTN</b> est l’<b>emballage juridique</b> qui la transporte : un titre de créance émis par la banque, qui s’engage à payer cette formule. Quand on te parle d’« EMTN », on parle donc très souvent d’un produit structuré.`},
+ {t:'list',items:[`<b>Conséquence 1</b> : en achetant, tu prêtes à la banque. Si elle fait défaut, tu peux perdre tout ou partie du capital, <b>même si l’indice a monté</b> (risque émetteur).`,`<b>Conséquence 2</b> : en assurance-vie, un EMTN peut servir d’unité de compte, car il est qualifié d’obligation (Cass., 2017).`,`<b>Pour le client</b> : demander le nom de l’émetteur, sa notation et la durée avant de parler de gain.`].map(t=>t)}
+]);
+})();
+
+/* ---------- v9.58 : index (PER, indépendants), quiz, lien EMTN ---------- */
+(function(){
+const ins=(name,def)=>{if(NOT.some(r=>r[0]===name))return;let i=NOT.findIndex(r=>r[0].localeCompare(name,'fr',{sensitivity:'base'})>0);if(i<0)i=NOT.length;NOT.splice(i,0,[name,def,'p'])};
+ins('Art. 163 quatervicies (CGI)','article qui permet aux salariés et aux autres contribuables non indépendants de déduire du revenu net global leurs versements volontaires sur un PER, dans la limite d’un plafond individuel : 10 % des revenus professionnels de l’année précédente (8 PASS au plus) ou 10 % du PASS (BOFiP BOI-IR-BASE-20-50-20).');
+ins('Art. 154 bis-0 A (CGI)','article qui permet aux travailleurs non salariés (BIC, BNC) de déduire leurs versements sur un PER de leur bénéfice professionnel. Plafond calculé sur le bénéfice de l’année précédente, avec une majoration : 15 % de la part du bénéfice comprise entre 1 et 8 PASS ne sont pas comptés dans les versements déjà faits (BOFiP BOI-IR-BASE-20-50-20, § 340 à 350). L’art. 154 bis vise les contrats Madelin.');
+ins('Option de non-déduction (PER)','choix, à chaque versement, de renoncer à la déduction fiscale (Code monétaire et financier, art. L. 224-20). Le capital correspondant est alors exonéré d’impôt à la sortie ; seuls les gains sont taxés. Utile si la TMI est de 0 % ou 11 %, ou si le plafond est déjà consommé.');
+ins('TNS (travailleur non salarié)','indépendant qui n’est pas salarié : artisan, commerçant, profession libérale, exploitant individuel. Il déduit ses versements PER de son bénéfice professionnel (art. 154 bis ou 154 bis-0 A du CGI) ; les exploitants agricoles relèvent de l’art. 156 II 13°.');
+(window.TIPALIAS=window.TIPALIAS||[]).push(['163 quatervicies','Art. 163 quatervicies (CGI)'],['article 163 quatervicies','Art. 163 quatervicies (CGI)'],['154 bis-0 A','Art. 154 bis-0 A (CGI)'],['154 bis-0 A','Art. 154 bis-0 A (CGI)'],['option de non-déduction','Option de non-déduction (PER)'],['non-déduction','Option de non-déduction (PER)'],['TNS','TNS (travailleur non salarié)'],['travailleur non salarié','TNS (travailleur non salarié)'],['travailleurs non salariés','TNS (travailleur non salarié)']);
+// quiz PER
+if(typeof QP!=='undefined'){
+ QP.push(['per','deb','per','Marc, kinésithérapeute libéral (BNC), verse sur son PER. Quelle case de fiscalité coche-t-il pour déduire son versement ?','Déductible (art. 154 bis ou 154 bis-0 A du CGI)','Déductible (art. 163 quatervicies du CGI)','Non déductible, car un indépendant ne peut pas déduire','Aucune : la déduction est automatique','Un travailleur non salarié déduit du bénéfice professionnel (154 bis ou 154 bis-0 A). Le 163 quatervicies concerne les salariés et les non-indépendants.']);
+ QP.push(['per','deb','per','Odile, retraitée à TMI 0 %, veut verser sur un PER. Quel choix est le plus logique ?','Versement non déductible','Versement déductible 163 quatervicies','Versement déductible 154 bis','Elle ne peut pas verser','À TMI 0 %, la déduction ne fait économiser aucun impôt. Le versement non déductible évite d’utiliser le plafond pour rien, et le capital sortira non imposé (seuls les gains sont taxés).']);
+ QP.push(['per','exp','per','Un indépendant a un bénéfice de 50 000 € l’année précédente et a déjà déduit 4 500 € (PASS fictif de 40 000 €). Plafond disponible ?','2 000 €','500 €','5 000 €','4 500 €','A = 10 % × 50 000 = 5 000. Majoration = (50 000 − 40 000) × 15 % = 1 500, retirée des 4 500 déjà versés : 3 000. Plafond = 5 000 − 3 000 = 2 000 € (BOFiP, exemple du § 410).']);
+ QP.push(['per','exp','per','Le plafond de déduction PER est-il propre à chaque contrat ?','Non : il est unique et individuel, partagé par tous les versements déductibles','Oui : chaque contrat a son propre plafond','Oui, mais seulement pour les indépendants','Non : il n’existe pas de plafond','Tous les versements déductibles du revenu net global se partagent la même limite, que la case cochée soit 163 quatervicies ou 154 bis (BOFiP BOI-IR-BASE-20-50-20, § 10).']);
+}
+// lien vers l’index depuis un texte : <a data-ixq="EMTN">
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ixq]');if(a){e.preventDefault();window.__ixq=a.dataset.ixq;if(curId()==='index')go('index');else location.hash='#/index'}});
+const f=F.find(x=>x.id==='structures');if(f){const b=f.blocks.find(x=>x.__v956==='emtn'&&x.t==='list');if(b&&!b.__lk){b.items.push('<a href="#" data-ixq="EMTN">Voir « EMTN » dans l’index ›</a>');b.__lk=1}}
+})();
+
+/* ===== v9.59 ===== */
+(function(){
+const NB=' ';
+const F9=id=>F.find(x=>x.id===id);
+const ins=(name,def,k)=>{if(NOT.some(r=>r[0]===name))return;let i=NOT.findIndex(r=>r[0].localeCompare(name,'fr',{sensitivity:'base'})>0);if(i<0)i=NOT.length;NOT.splice(i,0,[name,def,k||'p'])};
+const after=(id,re,blocks,tag)=>{const f=F9(id);if(!f||f.blocks.some(b=>b.__v959===tag))return;blocks.forEach(b=>b.__v959=tag);
+  let k=f.blocks.findIndex(b=>b.t==='trap');if(re){const j=f.blocks.findIndex(b=>b.t==='h'&&re.test(b.text));if(j>=0)k=j}
+  if(k<0)k=f.blocks.length;f.blocks.splice(k,0,...blocks)};
+
+/* ---------- 1. Régimes matrimoniaux ---------- */
+after('regimes',/Ce que reçoit le conjoint/,[
+ {t:'h',text:'Les quatre régimes côte à côte'},
+ {t:'table',head:['','Communauté réduite aux acquêts','Communauté universelle','Séparation de biens','Participation aux acquêts'],rows:[
+  [`Pendant le mariage`,`Acquêts communs ; biens propres (avant mariage, dons, héritages)`,`Presque tout est commun, avant comme après le mariage`,`Chacun possède et gère ses biens`,`Fonctionne comme la séparation de biens`],
+  [`À la dissolution`,`On partage les biens communs par moitié`,`Tout est partagé, ou attribué au survivant par clause`,`Chacun reprend ce qui est à lui`,`Créance de participation : la moitié de l’écart d’enrichissement`],
+  [`Dettes`,`Les dettes ménagères et la plupart des emprunts engagent la communauté`,`Tout engage la communauté`,`Chacun répond de ses dettes (sauf dépenses du ménage)`,`Chacun répond de ses dettes`],
+  [`Pour qui ?`,`Cas le plus courant`,`Couple âgé, sans enfants d’une autre union`,`Entrepreneur, profession libérale, patrimoine inégal`,`Couple dont l’un prend des risques professionnels, avec partage final équitable`],
+  [`Article de référence`,`Code civil, art. 1400 et suivants`,`Art. 1526`,`Art. 1536 et suivants`,`Art. 1569 et suivants`]]},
+ {t:'ex',title:'Participation aux acquêts : le calcul de la créance',text:`Au mariage, Léa possède <b>50 k€</b> et Paul <b>20 k€</b> (patrimoine d’origine). Au divorce, Léa a <b>280 k€</b> et Paul <b>80 k€</b>.<br>Enrichissement de Léa : 280 − 50 = <b>230 k€</b>. Enrichissement de Paul : 80 − 20 = <b>60 k€</b>.<br>Écart : 230 − 60 = 170 k€. Léa doit à Paul la moitié : <b>85 k€</b>, soit 85 000 euros.<br>Dans la pratique, le calcul est plus fin (biens donnés ou hérités exclus, réévaluation), mais le principe est celui-là.`},
+ {t:'h',text:'Ce qui change vraiment pour un client'},
+ {t:'list',items:[
+  `<b>Gestion</b> : en communauté, chacun gère seul les biens communs, mais les actes graves (vente d’un immeuble, du fonds de commerce) demandent l’accord des deux.`,
+  `<b>Entrepreneur</b> : la séparation de biens protège la famille des dettes professionnelles, sans être une garantie absolue (cautions, communauté des revenus selon le régime).`,
+  `<b>Remploi</b> : quand un bien propre finance un achat, il faut le dire dans l’acte, sinon une récompense (une dette entre patrimoines) se discutera à la fin.`,
+  `<b>Logement</b> : quel que soit le régime, le logement familial est protégé : on ne peut pas le vendre sans l’accord du conjoint (art. 215).`,
+  `<b>Changer de régime</b> : possible à tout moment par acte notarié (le délai de 2 ans a disparu en 2019). Enfants majeurs et créanciers sont informés et ont 3 mois pour s’opposer ; en cas d’opposition, le tribunal homologue le changement (art. 1397).`]},
+ {t:'ex',title:'Communauté universelle et enfants d’une première union',text:`Hélène et Marc se marient en communauté universelle avec attribution intégrale. À son décès, tout revient à Hélène. Mais Marc a une fille d’un premier mariage : elle peut agir en <b>retranchement</b> pour récupérer sa réserve (art. 1527). Le notaire doit le dire au couple avant la signature.`}
+],'a');
+after('regimes',/Les outils pour mieux protéger/,[
+ {t:'table',head:['Si le défunt laisse…','Part du conjoint survivant'],rows:[
+  [`Des enfants tous communs`,`Option : 1/4 en pleine propriété ou totalité en usufruit (art. 757)`],
+  [`Un enfant d’une autre union`,`1/4 en pleine propriété (art. 757)`],
+  [`Pas d’enfant, mais ses deux parents`,`1/2 (les parents ont 1/4 chacun), art. 757-1`],
+  [`Pas d’enfant, un seul parent`,`3/4 (art. 757-1)`],
+  [`Ni enfant ni parent`,`La totalité (art. 757-2)`]]},
+ {t:'p',text:`<b>Droit au logement</b> : le conjoint survivant occupe gratuitement le logement et le mobilier pendant 1 an (art. 763). Au-delà, il a un droit d’habitation viager (art. 764), à faire valoir dans l’année du décès, sauf volonté contraire du défunt exprimée dans un testament notarié. En présence d’enfants communs, le conjoint doit aussi choisir par écrit son option (1/4 en pleine propriété ou usufruit) : à défaut, dans les 3 mois de la demande d’un héritier, il est réputé avoir choisi l’usufruit (art. 758-3).`},
+ {t:'p',text:`<b>PACS</b> : régime de la séparation de biens par défaut, ou de l’indivision si les partenaires l’ont choisie. Pas de droit de succession entre partenaires, mais aucun droit légal : un testament est indispensable pour transmettre.`}
+],'b');
+const rg=F9('regimes');
+if(rg&&!rg.blocks.some(b=>b.__v959==='fl')){
+ const fl=[
+ {t:'flash',q:'Participation aux acquêts : comment calcule-t-on la créance ?',a:`Enrichissement de chaque époux = patrimoine final − patrimoine d’origine. L’époux le plus riche doit à l’autre la moitié de l’écart entre les deux enrichissements.`},
+ {t:'flash',q:'Communauté universelle avec clause d’attribution intégrale : quel danger pour les enfants d’une première union ?',a:`Ils peuvent agir en retranchement (art. 1527) pour reconstituer leur réserve héréditaire.`},
+ {t:'flash',q:'Un couple marié veut changer de régime : quelle procédure ?',a:`À tout moment, par acte notarié (art. 1397). Les enfants et les créanciers disposent de 3 mois pour s’opposer ; en cas d’opposition, le tribunal judiciaire doit homologuer.`}];
+ fl.forEach(b=>b.__v959='fl');rg.blocks.push(...fl);
+}
+rg.links=rg.links||[];
+
+/* ---------- 2. Réserve héréditaire dans transmission ---------- */
+after('transmission',/3\. Le démembrement/,[
+ {t:'h',text:'La réserve héréditaire : ce qu’on ne peut pas donner à qui on veut'},
+ {t:'table',head:['Enfants du défunt','Réserve (part protégée)','Quotité disponible'],rows:[
+  [`1 enfant`,`1/2`,`1/2`],[`2 enfants`,`2/3 (1/3 chacun)`,`1/3`],[`3 enfants ou plus`,`3/4`,`1/4`],
+  [`Pas d’enfant, un conjoint`,`1/4 (réserve du conjoint)`,`3/4`],[`Ni enfant ni conjoint`,`Aucune`,`Totalité`]]},
+ {t:'ex',title:'Un père de deux enfants veut avantager un neveu',text:`Patrimoine à son décès : <b>600 000 €</b>. Deux enfants : la réserve est de 2/3, soit <b>400 000 €</b>. La quotité disponible est de 1/3, soit <b>200 000 €</b> : c’est le maximum qu’il peut léguer au neveu. Au-delà, les enfants peuvent demander une réduction (art. 920 et suivants).`},
+ {t:'p',text:`Les ascendants (parents) n’ont plus de réserve depuis 2007. Références : Code civil, art. 912, 913 et 914-1. L’assurance-vie échappe en principe au calcul, sauf primes manifestement exagérées (art. L132-13 du Code des assurances).`}
+],'rh');
+ins('Réserve héréditaire','Part du patrimoine du défunt qui revient obligatoirement à certains héritiers (enfants, à défaut conjoint). Elle limite la liberté de donner ou de léguer. Exemple : avec 2 enfants, 2/3 sont réservés.');
+ins('Quotité disponible','Part du patrimoine que l’on peut donner ou léguer librement. C’est l’inverse de la réserve. Exemple : 1/3 avec 2 enfants.');
+ins('Action en retranchement','Action des enfants d’un premier lit contre l’avantage excessif consenti au second conjoint (art. 1527 du Code civil), notamment en communauté universelle avec clause d’attribution intégrale.');
+ins('Récompense (régimes matrimoniaux)','Somme que la communauté doit à un époux, ou qu’un époux doit à la communauté, quand l’argent d’un patrimoine a profité à l’autre. Exemple : un héritage propre finance l’achat d’un bien commun.');
+ins('Remploi','Réinvestissement d’un bien propre dans un nouvel achat, avec mention dans l’acte pour que le nouveau bien reste propre.');
+ins('Créance de participation','Somme due à la fin du régime de participation aux acquêts : la moitié de l’écart d’enrichissement entre les deux époux.');
+ins('Droit au logement du conjoint survivant','Droit d’occuper gratuitement le logement familial 1 an (art. 763), puis droit d’habitation viager sur demande (art. 764).');
+ins('Tracfin','Service de renseignement financier de Bercy qui reçoit les déclarations de soupçon des professionnels (dont les CGP) en matière de blanchiment et de financement du terrorisme.');
+ins('Déclaration de soupçon','Signalement que doit faire un professionnel à Tracfin quand une opération peut provenir d’une infraction ou financer le terrorisme. Interdiction d’en informer le client (tipping-off).');
+ins('Tipping-off','Interdiction d’informer le client qu’une déclaration de soupçon a été faite à Tracfin.');
+ins('PPE (personne politiquement exposée)','Personne exerçant ou ayant exercé une fonction publique importante, ainsi que ses proches : le risque de corruption impose une vigilance renforcée à l’entrée en relation.');
+ins('Préférences de durabilité','Choix exprimé par le client sur la part minimale de son investissement alignée sur la taxonomie européenne, ou « durable » au sens de SFDR, ou prenant en compte les principales incidences négatives. Le conseiller doit les recueillir depuis le 2 août 2022.');
+ins('SFDR','Règlement européen (UE) 2019/2088 sur la transparence en finance durable. Classe les fonds : article 6 (pas d’objectif durable), article 8 (promeut des caractéristiques environnementales ou sociales), article 9 (objectif d’investissement durable). Une révision est en discussion : à confirmer.');
+ins('Taxonomie européenne','Classification européenne des activités économiques considérées comme durables sur le plan environnemental.');
+ins('Label ISR','Label public français pour les fonds intégrant des critères environnementaux, sociaux et de gouvernance.');
+ins('Label Greenfin','Label public français pour les fonds finançant la transition écologique.');
+ins('Label Finansol','Label de la finance solidaire, attribué aux placements finançant des entreprises à forte utilité sociale.');
+ins('Capital garanti','Engagement de restituer au moins le capital investi, à une échéance donnée. Il n’existe que si l’émetteur est solvable : ce n’est pas une garantie de l’État.');
+ins('Zéro coupon','Obligation sans coupon : émise très en dessous du nominal, remboursée au pair. Le gain vient entièrement de l’écart de prix.');
+ins('Sensibilité','Variation approximative du prix d’une obligation quand les taux bougent de 1 point. Une sensibilité de 5 : −5 % environ si les taux montent de 1 point.');
+ins('Concubinage','Union de fait : aucun droit successoral. Le concubin paie 60 % de droits sur ce qu’il reçoit par testament, après un abattement de 1 594 €.');
+ins('Régime légal','Voir « Communauté légale (réduite aux acquêts) » : régime appliqué aux couples mariés sans contrat.');
+ins('UCITS','Sigle anglais de l’OPCVM : fonds européen coordonné, passeporté dans toute l’Union.');
+ins('Teneur de compte','Établissement qui conserve les titres d’un client et exécute ses ordres (banque, courtier).');
+ins('Zone EEE','Espace économique européen : les 27 États de l’UE, plus l’Islande, le Liechtenstein et la Norvège. Les actions de cette zone sont éligibles au PEA.');
+window.TIPALIAS=window.TIPALIAS||[];
+window.TIPALIAS.push(['communauté réduite aux acquêts','Communauté légale (réduite aux acquêts)'],['régime légal','Régime légal'],['réserve héréditaire','Réserve héréditaire'],['quotité disponible','Quotité disponible'],['retranchement','Action en retranchement'],['récompense','Récompense (régimes matrimoniaux)'],['récompenses','Récompense (régimes matrimoniaux)'],['remploi','Remploi'],['Tracfin','Tracfin'],['PPE','PPE (personne politiquement exposée)'],['tipping-off','Tipping-off'],['préférences de durabilité','Préférences de durabilité'],['SFDR','SFDR'],['taxonomie','Taxonomie européenne'],['Greenfin','Label Greenfin'],['Finansol','Label Finansol'],['capital garanti','Capital garanti'],['zéro coupon','Zéro coupon'],['sensibilité','Sensibilité'],['concubinage','Concubinage'],['UCITS','UCITS'],['teneur de compte','Teneur de compte']);
+
+/* ---------- 3. Fiche ESG ---------- */
+if(!F9('esg')){
+ const f={id:'esg',sec:'s4',ic:'🌱',title:'Finance durable : préférences ESG, SFDR, labels',sub:'La question que le conseiller doit poser depuis août 2022',blocks:[
+ {t:'defana',def:`La <b>finance durable</b> consiste à tenir compte de critères environnementaux, sociaux et de gouvernance (ESG) dans le choix des placements. Depuis le <b>2 août 2022</b>, le conseiller doit demander au client ses <b>préférences de durabilité</b> avant de recommander (pour les CGP titulaires du statut de CIF : à partir du <b>1ᵉʳ janvier 2023</b>, selon l’AMF).`,title:'Un menu avec une case « durable »',text:`Comme un restaurateur demande « végétarien, sans gluten ? », le conseiller demande « voulez-vous un minimum de placements durables ? ». Il adapte ensuite la sélection, ou explique pourquoi aucun produit ne convient.`},
+ {t:'h',text:'Les trois préférences que le client peut exprimer'},
+ {t:'table',head:['Option','Ce que le client demande','Exemple'],rows:[
+  [`Alignement sur la taxonomie`,`Un minimum de la part du fonds investie dans des activités vertes au sens de la taxonomie européenne`,`« Au moins 10 % alignés »`],
+  [`Investissement durable (SFDR)`,`Un minimum d’investissements « durables » au sens du règlement SFDR`,`« Au moins 30 % durables »`],
+  [`Principales incidences négatives`,`Prise en compte des impacts négatifs (émissions, biodiversité, droits humains…)`,`« Exclure les fonds qui ignorent ces impacts »`]]},
+ {t:'h',text:'SFDR : la classification des fonds'},
+ {t:'table',head:['Article','Ce que dit le fonds','À retenir'],rows:[
+  [`Article 6`,`Pas d’objectif durable particulier`,`Seulement l’intégration des risques de durabilité`],
+  [`Article 8`,`Promeut des caractéristiques environnementales ou sociales`,`Catégorie la plus large`],
+  [`Article 9`,`A pour objectif un investissement durable`,`Catégorie la plus exigeante`]]},
+ {t:'trap',text:`Dire qu’un fonds « article 8 » ou « article 9 » est un <b>label</b>. C’est une catégorie de transparence, pas une certification. Les labels sont ISR, Greenfin ou Finansol.`},
+ {t:'h',text:'Les labels publics français'},
+ {t:'list',items:[`<b>ISR</b> : intégration de critères ESG dans la gestion.`,`<b>Greenfin</b> : financement de la transition écologique.`,`<b>Finansol</b> : finance solidaire.`]},
+ {t:'p',text:`<b>Loi PACTE et assurance-vie</b> : les contrats d’assurance-vie en unités de compte ouverts à partir du 1ᵉʳ janvier 2022 doivent proposer au moins une unité de compte labellisée ISR, une « verte » (Greenfin) et une solidaire (Code des assurances, art. L131-1-2 ; l’art. L132-22 impose en plus une information annuelle du souscripteur).`},
+ {t:'ex',title:'Un client sensible à l’environnement',text:`Mme Roy veut investir 40 000 € sur son assurance-vie et exprime qu’elle souhaite <b>au moins 20 % d’investissements durables</b>. Le conseiller écarte les fonds qui ne le permettent pas, retient un fonds article 9 et un ETF ISR, puis consigne sa préférence dans le dossier. Il explique que cela peut réduire l’univers de choix, et que la performance n’est pas garantie.`},
+ {t:'pratique',items:[[`Quand le demander :`,`À la découverte client, avec la tolérance au risque, et à chaque mise à jour du profil.`],[`Que consigner :`,`La préférence exprimée, le produit retenu, et la raison d’un éventuel écart.`]]},
+ {t:'q',q:'Un client dit « je veux du vert, mais je ne sais pas ce que ça veut dire ». Que faites-vous ?',a:`J’explique les trois préférences avec un exemple, je demande un pourcentage minimum, puis je sélectionne des fonds qui y répondent (article 8 ou 9, label ISR ou Greenfin). Je consigne la réponse, et je préviens que le label ne garantit ni la performance ni l’absence de risque.`},
+ {t:'flash',q:'Quelles sont les trois préférences de durabilité MiFID ?',a:`Alignement taxonomie, part d’investissement durable SFDR, prise en compte des principales incidences négatives.`},
+ {t:'flash',q:'Différence entre article 8 et article 9 de SFDR ?',a:`Article 8 : promeut des caractéristiques environnementales ou sociales. Article 9 : a un objectif d’investissement durable. Ce ne sont pas des labels.`},
+ {t:'p',text:`<i>Sources vérifiées le 3 décembre 2026 : AMF, « Vos préférences en matière de développement durable : ce qui change pour vos placements » (26 juillet 2022) ; Légifrance, Code des assurances, art. L132-22. Non vérifié ici : détail de la révision de SFDR (à confirmer).</i>`}
+ ],links:[['regl','Réglementation : MIF 2, DDA, LCB-FT'],['fonds','Fonds, ETF et frais'],['av','Assurance-vie 1']]};
+ const i=F.findIndex(x=>x.id==='regl');F.splice(i+1,0,f);
+}
+
+/* ---------- 4. Actions : PER ratio vs plan ---------- */
+const ac=F9('actions');
+/* ---------- 5. PER : PASS 2025 vs 2026 ---------- */
+after('per',/trois choix fiscaux/,[
+ {t:'p',text:`<b>Pourquoi 47 100 € et pas 48 060 € ?</b> Le plafond de déduction de l’année N se calcule sur le PASS de l’année N−1, appliqué aux revenus de N−1. En 2026, on utilise donc le PASS 2025 (47 100 €), pas le PASS 2026 (48 060 €). Les plafonds d’épargne salariale, eux, utilisent le PASS de l’année en cours.`}
+],'pass');
+
+/* ---------- 6. Typographie ---------- */
+const fix=s=>{if(typeof s!=='string')return s;
+ return s.split(/(<[^>]*>)/).map(p=>{if(p[0]==='<')return p;
+  return p.replace(/^ ([:;?!])/,' $1').replace(/([^ \t\n\r  ]) ([:;?!])/g,'$1 $2').replace(/(\d) ?(%|€)/g,'$1 $2').replace(/« +/g,'« ').replace(/ +»/g,' »').replace(/\.\.\./g,'…')}).join('')};
+const walk=(o,skip)=>{if(typeof o==='string')return fix(o);if(Array.isArray(o))return o.map(x=>walk(x));
+ if(o&&typeof o==='object'){for(const k of Object.keys(o)){if(k.startsWith('__'))continue;o[k]=walk(o[k])}}return o};
+F.forEach(f=>{f.title=fix(f.title);f.sub=fix(f.sub);f.blocks.forEach(b=>walk(b))});
+NOT.forEach(r=>{r[1]=fix(r[1])});
+})();
+
+(function(){const st=document.createElement('style');st.textContent='@media(max-width:640px){#chatfab span:not(.av){display:none}#chatfab{padding:6px;min-width:0}figure.svgb{overflow-x:auto}figure.svgb svg{min-width:340px}sup.fnr{margin-right:2px}table.c5{min-width:640px}table.c5 td:first-child,table.c5 th:first-child{min-width:104px;hyphens:none;word-break:normal;overflow-wrap:normal}}';document.head.appendChild(st)})();
+
+(function(){
+const F9=id=>F.find(x=>x.id===id);
+const rg=F9('regimes');
+if(rg&&!rg.blocks.some(b=>b.__v960)){const i=rg.blocks.findIndex(b=>b.t==='trap');
+ rg.blocks.splice(i<0?rg.blocks.length:i,0,{__v960:1,t:'p',text:`<i>Sources vérifiées le 3 décembre 2026 : notaires.fr, « Succession entre époux : quels sont les droits du conjoint survivant ? » (mis à jour le 13 novembre 2025) pour les art. 757 à 765 ; GMU Notaires (notaires.fr), procédure de changement de régime (mai 2026) pour l’art. 1397. Non vérifiés sur Légifrance : art. 1527 et 1569 et suivants (à confirmer).</i>`})}
+const mc=F9('macro');
+if(mc&&!mc.blocks.some(b=>b.__v960)){const i=mc.blocks.findIndex(b=>b.t==='trap');
+ mc.blocks.splice(i<0?mc.blocks.length:i,0,
+ {__v960:1,t:'h',text:'Repères de marché au 1ᵉʳ décembre 2026'},
+ {__v960:1,t:'table',head:['Indicateur','Valeur','Source'],rows:[
+  [`Inflation zone euro, novembre (estimation rapide)`,`3,7 % sur un an`,`Eurostat, relayé par Reuters (1ᵉʳ décembre 2026)`],
+  [`Bund allemand 10 ans`,`3,33 % (clôture du 1ᵉʳ décembre)`,`Reuters`],
+  [`Treasury américain 10 ans`,`5,05 %`,`Reuters`],
+  [`Attente du marché`,`Hausse de 25 points de base de la Fed (8 et 9 décembre) ; troisième hausse de la BCE de l’année probable`,`Reuters : anticipation, pas une décision`]]},
+ {__v960:1,t:'p',text:`Les exemples chiffrés de cette fiche utilisent l’inflation de <b>septembre 2026</b> (zone euro 3,8 %), notée comme telle : l’ordre de grandeur reste valable avec 3,7 %. L’OAT 10 ans cité plus haut date du 1ᵉʳ octobre : à rafraîchir sur le site de la Banque de France avant un entretien.`})}
+
+const fx=s=>typeof s!=='string'?s:s.split(/(<[^>]*>)/).map(p=>p[0]==='<'?p:p.replace(/^ ([:;?!])/,' $1').replace(/([^ \t\n\r  ]) ([:;?!])/g,'$1 $2').replace(/(\d) ?(%|€)/g,'$1 $2')).join('');
+const wk=o=>{if(typeof o==='string')return fx(o);if(Array.isArray(o))return o.map(wk);if(o&&typeof o==='object'){for(const k in o)if(!k.startsWith('__'))o[k]=wk(o[k])}return o};
+F.forEach(f=>f.blocks.forEach(b=>{if(b.__v960)wk(b)}));
 })();
 
 render();
